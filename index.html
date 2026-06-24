@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reeve Plumbing Co. — Brisbane Plumber | Mitchelton</title>
+<meta name="description" content="Reliable residential plumbing in Brisbane. Hot water, blocked drains, leaks and more. Call Callum on 0421 847 293." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark:#1A1F2E;--dark-lt:#242A3B;--card:#2C3348;
+  --blue:#1E90D4;--blue-lt:#3AA5E8;--blue-dim:rgba(30,144,212,0.12);
+  --white:#FFFFFF;--offwhite:#F4F6F9;--muted:#8A94A8;
+  --border:rgba(255,255,255,0.07);--lborder:#E4E8F0;--radius:8px;
+  --trans:0.28s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:"Lato",sans-serif;background:var(--white);color:var(--dark);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+.section{padding:88px 0;}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s}.d2{transition-delay:.18s}.d3{transition-delay:.26s}.d4{transition-delay:.34s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+.section-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,5vw,60px);letter-spacing:.02em;line-height:1.0;margin-bottom:14px;color:var(--dark);}
+.section-sub{font-size:16px;color:#5A6478;max-width:520px;line-height:1.75;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--radius);font-family:"Lato",sans-serif;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:var(--trans);text-decoration:none;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue-lt);transform:translateY(-2px);}
+.btn-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3);}
+.btn-white:hover{border-color:#fff;background:rgba(255,255,255,0.08);}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:background var(--trans),box-shadow var(--trans);}
+nav.scrolled{background:rgba(26,31,46,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;flex-direction:column;line-height:1.1;}
+.nav-logo-top{font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.08em;color:#fff;}
+.nav-logo-sub{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,0.5);padding:7px 14px;border-radius:6px;transition:var(--trans);}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nav-links a.active{color:var(--blue-lt);background:rgba(30,144,212,0.1);}
+.nav-call{display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:var(--radius);transition:var(--trans);}
+.nav-call:hover{background:var(--blue-lt);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--dark);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:24px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:"Bebas Neue",sans-serif;font-size:34px;letter-spacing:.06em;color:#fff;transition:color var(--trans);}
+.mobile-menu a:hover{color:var(--blue);}
+.mob-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;}
+@media(max-width:768px){.nav-links,.nav-call{display:none;}.hamburger{display:flex;}}
+
+/* Hero */
+#hero{background:var(--dark);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 80px;position:relative;overflow:hidden;}
+.hero-slash{position:absolute;top:0;bottom:0;right:28%;width:4px;background:var(--blue);transform:skewX(-4deg);opacity:.15;}
+.hero-slash-2{position:absolute;top:0;bottom:0;right:calc(28% + 18px);width:1px;background:var(--blue);transform:skewX(-4deg);opacity:.06;}
+.hero-bg-text{position:absolute;bottom:-30px;right:-20px;font-family:"Bebas Neue",sans-serif;font-size:clamp(160px,22vw,300px);letter-spacing:.02em;color:rgba(255,255,255,0.022);user-select:none;pointer-events:none;white-space:nowrap;line-height:1;}
+.hero-content{position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(30,144,212,0.12);border:1px solid rgba(30,144,212,0.25);color:var(--blue-lt);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:100px;margin-bottom:24px;}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--blue-lt);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,144,212,0.5);}50%{box-shadow:0 0 0 8px rgba(30,144,212,0);}}
+.hero-headline{font-family:"Bebas Neue",sans-serif;font-size:clamp(60px,9vw,116px);letter-spacing:.02em;line-height:.95;color:#fff;margin-bottom:8px;}
+.hero-headline span{color:var(--blue);}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.5);max-width:520px;line-height:1.7;margin-bottom:36px;font-weight:300;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+.hero-stats{display:flex;border-top:1px solid var(--border);padding-top:36px;flex-wrap:wrap;gap:0;}
+.hero-stat{padding-right:48px;margin-right:48px;border-right:1px solid var(--border);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-num{font-family:"Bebas Neue",sans-serif;font-size:44px;letter-spacing:.02em;color:#fff;line-height:1;}
+.hero-stat-num span{color:var(--blue);}
+.hero-stat-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+@media(max-width:600px){.hero-stat{padding-right:24px;margin-right:24px;}}
+
+/* Trust bar */
+.trust-bar{background:var(--blue);padding:16px 0;}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.9);}
+.trust-item svg{flex-shrink:0;color:rgba(255,255,255,0.7);}
+
+/* Services summary */
+#services-home{background:var(--offwhite);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+.service-card{background:#fff;border:1.5px solid var(--lborder);border-radius:12px;padding:28px 24px;transition:var(--trans);position:relative;overflow:hidden;}
+.service-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.service-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 12px 40px rgba(30,144,212,0.1);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{width:44px;height:44px;background:var(--blue-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:16px;}
+.service-name{font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--dark);margin-bottom:8px;}
+.service-desc{font-size:14px;color:#5A6478;line-height:1.7;}
+
+/* Reviews */
+#reviews-home{background:var(--dark);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.review-card{background:var(--dark-lt);border:1px solid var(--border);border-radius:12px;padding:28px 24px;transition:var(--trans);}
+.review-card:hover{background:var(--card);border-color:rgba(30,144,212,0.25);}
+.review-stars{display:flex;gap:3px;margin-bottom:14px;}
+.review-stars svg{color:#F5B731;}
+.review-text{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:20px;font-style:italic;}
+.review-footer{display:flex;align-items:center;gap:12px;}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:17px;color:var(--blue-lt);flex-shrink:0;}
+.review-name{font-size:14px;font-weight:700;color:#fff;}
+.review-suburb{font-size:12px;color:var(--muted);}
+@media(max-width:720px){.reviews-grid{grid-template-columns:1fr;}}
+
+/* CTA band */
+.cta-band{background:var(--blue);padding:64px 0;}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.cta-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(32px,4vw,50px);letter-spacing:.02em;color:#fff;line-height:1.1;}
+.cta-sub{font-size:16px;color:rgba(255,255,255,0.75);margin-top:8px;}
+.btn-cta-white{background:#fff;color:var(--blue);font-weight:900;padding:14px 32px;border-radius:var(--radius);font-size:15px;transition:var(--trans);flex-shrink:0;}
+.btn-cta-white:hover{background:var(--offwhite);transform:translateY(-2px);}
+
+/* Footer */
+footer{background:var(--dark);padding:52px 0 28px;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:52px;margin-bottom:48px;}
+.footer-brand-name{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.06em;color:#fff;margin-bottom:10px;}
+.footer-brand-name span{color:var(--blue);}
+.footer-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:280px;margin-bottom:20px;}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:18px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:14px;color:var(--muted);transition:color var(--trans);}
+.footer-links a:hover{color:#fff;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);}
+.footer-bottom a{color:var(--blue);}
+.footer-bottom a:hover{text-decoration:underline;}
+@media(max-width:720px){.footer-top{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;text-align:center;}.cta-inner{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-top">Reeve Plumbing Co.</span>
+      <span class="nav-logo-sub">Brisbane · Lic. No. 78234</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="tel:0421847293" class="nav-call">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      0421 847 293
+    </a>
+    <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:0421847293" style="color:var(--blue);">0421 847 293</a>
+</div>
+
+<section id="hero">
+  <div class="hero-slash"></div><div class="hero-slash-2"></div>
+  <div class="hero-bg-text">PLUMBING</div>
+  <div class="container hero-content">
+    <div class="hero-badge reveal"><span class="hero-badge-dot"></span>Available now — same day call-outs</div>
+    <h1 class="hero-headline reveal d1">Brisbane's<br><span>reliable</span><br>plumber.</h1>
+    <p class="hero-sub reveal d2">No call centres, no subcontractors. When you call Reeve Plumbing you get Callum — a licensed Brisbane plumber who turns up on time, fixes it right, and tells you the price before he starts.</p>
+    <div class="hero-actions reveal d3">
+      <a href="tel:0421847293" class="btn btn-primary"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>Call now</a>
+      <a href="contact.html" class="btn btn-white">Get a quote</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="hero-stat"><div class="hero-stat-num">12<span>+</span></div><div class="hero-stat-label">Years experience</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">600<span>+</span></div><div class="hero-stat-label">Jobs completed</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5<span>★</span></div><div class="hero-stat-label">Google rating</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">BNE</div><div class="hero-stat-label">Brisbane-based</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item reveal"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>Licensed &amp; Insured</div>
+      <div class="trust-item reveal d1"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Same-day call-outs</div>
+      <div class="trust-item reveal d2"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>Upfront pricing always</div>
+      <div class="trust-item reveal d3"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>All Brisbane suburbs</div>
+    </div>
+  </div>
+</div>
+
+<section id="services-home" class="section">
+  <div class="container">
+    <div style="margin-bottom:48px;">
+      <span class="eyebrow reveal">What I do</span>
+      <h2 class="section-title reveal d1">Services</h2>
+      <p class="section-sub reveal d2">Residential plumbing across greater Brisbane. <a href="services.html" style="color:var(--blue);font-weight:700;">See all services →</a></p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+        <div class="service-name">Leaks &amp; Repairs</div>
+        <div class="service-desc">Dripping taps, leaking pipes, running toilets — fixed properly the first time.</div>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z"/></svg></div>
+        <div class="service-name">Hot Water Systems</div>
+        <div class="service-desc">Supply and installation of electric, gas and heat pump systems — usually same day.</div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <div class="service-name">Blocked Drains</div>
+        <div class="service-desc">High-pressure jet blasting and CCTV inspection to clear even the worst blockages fast.</div>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+        <div class="service-name">Bathroom &amp; Kitchen</div>
+        <div class="service-desc">Renovation plumbing, tap and mixer installs, new sinks and fit-off work.</div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
+        <div class="service-name">Gas Fitting</div>
+        <div class="service-desc">Licensed gas fitter for new points, connections and appliance installs across QLD.</div>
+      </div>
+      <div class="service-card reveal d3">
+        <div class="service-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <div class="service-name">Emergency Plumbing</div>
+        <div class="service-desc">After-hours call-outs across Brisbane. Call first and I'll tell you straight if I can get there.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="reveal">
+      <a href="services.html" class="btn btn-primary">View all services &amp; pricing →</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews-home" class="section">
+  <div class="container">
+    <div style="margin-bottom:48px;">
+      <span class="eyebrow reveal">Google reviews</span>
+      <h2 class="section-title reveal d1" style="color:#fff;">What Brisbane homeowners say.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+        <p class="review-text">"Callum came out the same morning I called about a burst pipe. Fixed within 90 minutes, price was exactly what he quoted. Wouldn't use anyone else."</p>
+        <div class="review-footer"><div class="review-avatar">TH</div><div><div class="review-name">Tracy H.</div><div class="review-suburb">Mitchelton</div></div></div>
+      </div>
+      <div class="review-card reveal d1">
+        <div class="review-stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+        <p class="review-text">"Got Callum in for a heat pump hot water install. Explained the options clearly, didn't upsell anything we didn't need, done by lunchtime. Really easy to deal with."</p>
+        <div class="review-footer"><div class="review-avatar">DS</div><div><div class="review-name">Dan S.</div><div class="review-suburb">Keperra</div></div></div>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="review-stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+        <p class="review-text">"Had a drain backing up that two other plumbers couldn't properly fix. Callum found the root cause with his camera, jet blasted the whole line and it's been perfect since. Wish we'd called him first."</p>
+        <div class="review-footer"><div class="review-avatar">JM</div><div><div class="review-name">Jenny M.</div><div class="review-suburb">Everton Park</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="container cta-inner">
+    <div><div class="cta-title">Ready to get it sorted?</div><div class="cta-sub">Call Callum directly or send a quote request — usually same day response.</div></div>
+    <a href="contact.html" class="btn-cta-white">Get a free quote →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Reeve <span>Plumbing</span> Co.</div>
+        <p class="footer-desc">Reliable residential plumbing across Brisbane's northern suburbs. Licensed, insured, upfront pricing. Call Callum direct.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Pages</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:0421847293">0421 847 293</a></li>
+          <li><a href="mailto:callum@reeveplumbing.com.au">callum@reeveplumbing.com.au</a></li>
+          <li><span style="color:var(--muted)">Mitchelton, Brisbane QLD</span></li>
+          <li><span style="color:var(--muted)">QBCC Lic. 78234</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Reeve Plumbing Co.</span>
+      <span>Website by <a href="https://sitesbyriley.github.io/SitesByRiley/" target="_blank" rel="noopener">Sites By Riley</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mob').classList.add('open'));
+document.getElementById('mob-close').addEventListener('click',()=>document.getElementById('mob').classList.remove('open'));
+document.querySelectorAll('#mob a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mob').classList.remove('open')));
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
